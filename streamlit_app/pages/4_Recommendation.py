@@ -2,16 +2,20 @@ import streamlit as st
 import pandas as pd
 import joblib
 
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+
 df = pd.read_csv(
-    "../datasets/processed/final_dataset.csv"
+    ROOT / "datasets" / "processed" / "final_dataset.csv"
 )
 
 model = joblib.load(
-    "../models/recommender.pkl"
+    ROOT / "models" / "recommender.pkl"
 )
 
 scaler = joblib.load(
-    "../models/recommender_scaler.pkl"
+    ROOT / "models" / "recommender_scaler.pkl"
 )
 
 features = [

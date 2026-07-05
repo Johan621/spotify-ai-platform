@@ -2,8 +2,12 @@ import streamlit as st
 import joblib
 import pandas as pd
 
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+
 model = joblib.load(
-    "../models/skip_predictor.pkl"
+    ROOT / "models" / "skip_predictor.pkl"
 )
 
 st.title("⏭️ Skip Prediction")
