@@ -2,8 +2,12 @@ import streamlit as st
 import pandas as pd
 import plotly.express as px
 
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+
 df = pd.read_csv(
-    "../datasets/processed/final_dataset.csv"
+    ROOT / "datasets" / "processed" / "final_dataset.csv"
 )
 
 st.title("🎵 Spotify AI Dashboard")
