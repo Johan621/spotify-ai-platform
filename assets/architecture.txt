@@ -1,0 +1,25 @@
+Spotify Dataset
+        |
+        ▼
+Data Cleaning
+        |
+        ▼
+Feature Engineering
+        |
+        ├──────────────► Mood Clustering
+        │                    |
+        │                    ▼
+        │              Playlist Generator
+        |
+        ├──────────────► Skip Prediction
+        │                    |
+        │                    ▼
+        │              Random Forest
+        |
+        └──────────────► Recommendation Engine
+                             |
+                             ▼
+                     Nearest Neighbors
+                             |
+                             ▼
+                       Streamlit App
