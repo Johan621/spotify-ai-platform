@@ -14,6 +14,10 @@
 
 ---
 
+## Live Demo
+
+https://spotify-ai-platform.streamlit.app
+
 # 📌 Project Overview
 
 Spotify AI Platform is a full-stack Machine Learning application that combines:
