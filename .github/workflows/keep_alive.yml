@@ -2,12 +2,30 @@ name: Keep App Alive
 
 on:
   schedule:
-    - cron: '*/2 * * * *'  # every 2 minutes (best-effort, GitHub may delay under load)
-  workflow_dispatch:        # allows manual run from the Actions tab
+    - cron: '*/2 * * * *'
+  workflow_dispatch:
 
 jobs:
   ping:
     runs-on: ubuntu-latest
     steps:
-      - name: Ping Streamlit App
-        run: curl -f -sS --max-time 30 https://spotify-ai-platform.streamlit.app/
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - run: npm install playwright && npx playwright install chromium --with-deps
+      - name: Wake Streamlit App
+        run: |
+          node -e "
+          const { chromium } = require('playwright');
+          (async () => {
+            const browser = await chromium.launch();
+            const page = await browser.newPage();
+            await page.goto('https://spotify-ai-platform.streamlit.app/', { waitUntil: 'networkidle', timeout: 60000 });
+            const wakeButton = page.locator('button:has-text(\"get this app back up\")');
+            if (await wakeButton.count() > 0) {
+              await wakeButton.click();
+              await page.waitForTimeout(15000);
+            }
+            await browser.close();
+          })();
+          "
